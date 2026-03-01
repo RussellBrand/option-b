@@ -72,6 +72,86 @@ class OptionBService:
         self._write_json(workspace_dir / "workspace.json", workspace)
         return workspace
 
+    def add_requirement(self, workspace_id: str, title: str, summary: str) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        requirements = self._read_collection(workspace_dir / "requirements.json")
+        item = {
+            "id": f"REQ-{len(requirements) + 1:03d}",
+            "title": title,
+            "summary": summary,
+        }
+        requirements.append(item)
+        self._write_json(workspace_dir / "requirements.json", {"items": requirements})
+        return item
+
+    def add_acceptance_criterion(
+        self,
+        workspace_id: str,
+        requirement_id: str,
+        statement: str,
+        critical: bool,
+    ) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        criteria = self._read_collection(workspace_dir / "acceptance-criteria.json")
+        item = {
+            "id": f"AC-{len(criteria) + 1:03d}",
+            "requirement_id": requirement_id,
+            "statement": statement,
+            "critical": critical,
+        }
+        criteria.append(item)
+        self._write_json(workspace_dir / "acceptance-criteria.json", {"items": criteria})
+        return item
+
+    def record_architecture_decision(
+        self,
+        workspace_id: str,
+        summary: str,
+        rationale: str,
+        tradeoffs: list[str],
+    ) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        decisions = self._read_collection(workspace_dir / "architecture-decisions.json")
+        item = {
+            "id": f"ADR-{len(decisions) + 1:03d}",
+            "summary": summary,
+            "rationale": rationale,
+            "tradeoffs": tradeoffs,
+        }
+        decisions.append(item)
+        self._write_json(workspace_dir / "architecture-decisions.json", {"items": decisions})
+        return item
+
+    def generate_guardrails_pack(self, workspace_id: str) -> str:
+        workspace_dir = self._workspace_dir(workspace_id)
+        requirements = self._read_collection(workspace_dir / "requirements.json")
+        criteria = self._read_collection(workspace_dir / "acceptance-criteria.json")
+        decision = self._read_collection(workspace_dir / "architecture-decisions.json")
+        lines = [
+            "# Guardrails Pack",
+            "",
+            "## Coding conventions",
+            "- keep implementation aligned to approved PRD scope",
+            "- record material changes before review",
+            "",
+            "## Definition of done",
+            "- approved PRD exists",
+            "- requirement IDs exist for delivered scope",
+            "- acceptance criteria exist for critical flows",
+            "",
+            "## Requirements",
+        ]
+        lines.extend([f"- {item['id']}: {item['title']}" for item in requirements])
+        lines.append("")
+        lines.append("## Acceptance Criteria")
+        lines.extend([f"- {item['id']} -> {item['requirement_id']}: {item['statement']}" for item in criteria])
+        lines.append("")
+        lines.append("## Architecture Direction")
+        lines.extend([f"- {item['id']}: {item['summary']}" for item in decision])
+        content = "\n".join(lines) + "\n"
+        (workspace_dir / "guardrails.md").write_text(content, encoding="utf-8")
+        return content
+
     def _workspace_dir(self, workspace_id: str) -> Path:
         workspace_dir = self.workspace_root / workspace_id
         workspace_dir.mkdir(parents=True, exist_ok=True)
@@ -84,6 +164,11 @@ class OptionBService:
     @staticmethod
     def _read_json(path: Path) -> dict:
         return json.loads(path.read_text(encoding="utf-8"))
+
+    def _read_collection(self, path: Path) -> list[dict]:
+        if not path.exists():
+            return []
+        return self._read_json(path)["items"]
 
 
 def _slugify(value: str) -> str:
