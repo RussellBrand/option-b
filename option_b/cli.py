@@ -71,6 +71,17 @@ def build_parser() -> argparse.ArgumentParser:
     signoff.add_argument("--workspace-id", required=True)
     signoff.add_argument("--criterion-id", required=True)
     signoff.add_argument("--reviewer", required=True)
+
+    trace = subparsers.add_parser("build-traceability-links")
+    trace.add_argument("--workspace-id", required=True)
+
+    export = subparsers.add_parser("export-defensibility-packet")
+    export.add_argument("--workspace-id", required=True)
+
+    certificate = subparsers.add_parser("issue-certificate")
+    certificate.add_argument("--workspace-id", required=True)
+    certificate.add_argument("--reviewer", required=True)
+    certificate.add_argument("--version", required=True)
     return parser
 
 
@@ -172,6 +183,17 @@ def main() -> int:
                     args.criterion_id,
                     args.reviewer,
                 ),
+                indent=2,
+            )
+        )
+    elif args.command == "build-traceability-links":
+        print(json.dumps(service.build_traceability_links(args.workspace_id), indent=2))
+    elif args.command == "export-defensibility-packet":
+        print(str(service.export_defensibility_packet(args.workspace_id)))
+    elif args.command == "issue-certificate":
+        print(
+            json.dumps(
+                service.issue_certificate(args.workspace_id, args.reviewer, args.version),
                 indent=2,
             )
         )
