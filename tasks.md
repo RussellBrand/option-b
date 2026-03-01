@@ -110,11 +110,11 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
-### [ ] once phase 1 passes the acceptance test, merge into `master`, then merge into `prodtest` creating the branch if necessary
+### [x] once phase 1 passes the acceptance test, merge into `master`, then merge into `prodtest` creating the branch if necessary
 
-### [ ] rerun all TDD tests and the acceptance test in `prodtest`
+### [x] rerun all TDD tests and the acceptance test in `prodtest`
 
-### [ ] when phase 1 passes in `prodtest`, add a label to the commit `completed-phase-1`
+### [x] when phase 1 passes in `prodtest`, add a label to the commit `completed-phase-1`
 
 ## Phase 2: 
 
@@ -130,11 +130,11 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
-### [ ] once phase 2 passes the acceptance test, merge into `master`, then merge into `prodtest`
+### [x] once phase 2 passes the acceptance test, merge into `master`, then merge into `prodtest`
 
-### [ ] rerun all TDD tests and the acceptance test in `prodtest`
+### [x] rerun all TDD tests and the acceptance test in `prodtest`
 
-### [ ] when phase 2 passes in `prodtest`, add a label to the commit `completed-phase-2`
+### [x] when phase 2 passes in `prodtest`, add a label to the commit `completed-phase-2`
 
 ## Phase 3: 
 
@@ -150,11 +150,11 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
-### [ ] once phase 3 passes the acceptance test, merge into `master`, then merge into `prodtest`
+### [x] once phase 3 passes the acceptance test, merge into `master`, then merge into `prodtest`
 
-### [ ] rerun all TDD tests and the acceptance test in `prodtest`
+### [x] rerun all TDD tests and the acceptance test in `prodtest`
 
-### [ ] when phase 3 passes in `prodtest`, add a label to the commit `completed-phase-3`
+### [x] when phase 3 passes in `prodtest`, add a label to the commit `completed-phase-3`
 
 ## Phase 4: 
 
