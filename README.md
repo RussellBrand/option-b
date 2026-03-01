@@ -1,0 +1,53 @@
+# Option B
+
+Option B is a service-led validation workspace for defining a product before implementation and producing reviewable artifacts after the build.
+
+## Assumptions
+
+- the MVP is operated by an internal reviewer
+- one workspace represents one engagement
+- the initial implementation uses local filesystem storage
+- the current interface is a CLI rather than a browser UI
+
+## Features
+
+- create workspaces with role assignments
+- capture structured intake
+- generate PRD drafts from intake
+- approve PRDs for later planning phases
+
+## Usage
+
+Create a workspace:
+
+```bash
+python3 -m option_b.cli create-workspace --name "Demo" --roles reviewer-admin founder-builder
+```
+
+Capture intake:
+
+```bash
+python3 -m option_b.cli capture-intake --workspace-id demo --problem "Problem" --target-user "Founder" --desired-outcome "Approved PRD"
+```
+
+Generate and approve a PRD:
+
+```bash
+python3 -m option_b.cli generate-prd --workspace-id demo
+python3 -m option_b.cli approve-prd --workspace-id demo --reviewer reviewer@example.com
+```
+
+## Current Limits
+
+- no browser interface yet
+- no persistent database yet
+- no requirement registry, guardrails, validation, export, or certificate workflow yet
+
+## Documentation
+
+- [Product Requirements](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/requirements/product-requirements.md)
+- [Acceptance Criteria](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/requirements/acceptance-criteria.md)
+- [Executive Description](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/executive/executive-description.md)
+- [Traceability](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/testing/traceability.md)
+- [User Instructions](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/user/user-instructions.md)
+- [Operations](/Users/reallyrussell/xall/programming/chris-prds/option-b/docs/operations/dev-ops-instructions.md)

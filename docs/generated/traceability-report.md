@@ -1,0 +1,39 @@
+# Traceability Report
+
+## Current State
+
+This is a planning-stage traceability report derived from the current documentation set.
+
+## Accepted Work Items
+
+| Requirement | Acceptance Criteria | Planned Tickets |
+| --- | --- | --- |
+| `REQ-001` | `AC-001` | `T1`, `T2` |
+| `REQ-002` | `AC-002` | `T3`, `T4`, `T5`, `T6` |
+| `REQ-003` | `AC-003` | `T7`, `T8` |
+| `REQ-004` | `AC-004` | `T9` |
+| `REQ-005` | `AC-005` | `T10`, `T11` |
+| `REQ-006` | `AC-006` | `T12`, `T13` |
+| `REQ-007` | `AC-007` | `T14`, `T15`, `T16` |
+| `REQ-008` | `AC-008` | `T17` |
+| `REQ-009` | `AC-009` | `T18` |
+| `REQ-010` | `AC-010`, `AC-011` | `T19`, `T20` |
+
+## Linked Code Changes
+
+- `REQ-001`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-002`: `option_b/service.py`, `option_b/cli.py`
+
+## Linked Test Cases
+
+- `REQ-001`: `tests/test_phase1_foundation.py`, `tests/test_acceptance_phase01.py`
+- `REQ-002`: `tests/test_phase1_foundation.py`, `tests/test_acceptance_phase01.py`
+
+## Linked Test Run Results
+
+- `python3 -m unittest tests.test_phase1_foundation`: pass
+- `python3 -m unittest tests.test_acceptance_phase01`: pending execution in this phase
+
+## Linked Deployments
+
+Not yet available.
