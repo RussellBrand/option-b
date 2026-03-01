@@ -170,11 +170,11 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
-### [ ] once phase 4 passes the acceptance test, merge into `master`, then merge into `prodtest`
+### [x] once phase 4 passes the acceptance test, merge into `master`, then merge into `prodtest`
 
-### [ ] rerun all TDD tests and the acceptance test in `prodtest`
+### [x] rerun all TDD tests and the acceptance test in `prodtest`
 
-### [ ] when phase 4 passes in `prodtest`, add a label to the commit `completed-phase-4`
+### [x] when phase 4 passes in `prodtest`, add a label to the commit `completed-phase-4`
 
 ### [x] make each next phase branch from `master`
 
