@@ -118,17 +118,17 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ## Phase 2: 
 
-### [ ] from `master` make a new branch `codex/phase-2`
+### [x] from `master` make a new branch `codex/phase-2`
 
-### [ ] during phase 2, update the `README.md` with assumptions, features, usage, and current limits
+### [x] during phase 2, update the `README.md` with assumptions, features, usage, and current limits
 
-### [ ] at the end of phase 2, write `acceptance-test-02.md`
+### [x] at the end of phase 2, write `acceptance-test-02.md`
 
-### [ ] implement phase 2 using red-green-blue TDD
+### [x] implement phase 2 using red-green-blue TDD
 
-### [ ] implement and execute `acceptance-test-02.md`
+### [x] implement and execute `acceptance-test-02.md`
 
-### [ ] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
+### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
 ### [ ] once phase 2 passes the acceptance test, merge into `master`, then merge into `prodtest`
 

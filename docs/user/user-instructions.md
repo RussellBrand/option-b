@@ -14,12 +14,16 @@ Run commands with `python3 -m option_b.cli`.
 2. Capture intake.
 3. Generate a PRD.
 4. Approve the PRD.
+5. Add requirements and acceptance criteria.
+6. Record architecture decisions.
+7. Generate the guardrails pack.
 
 ## Known Constraints
 
 - local filesystem storage only
 - no browser interface
 - no multi-user access control enforcement yet
+- no validation or certification workflow yet
 
 ## Support
 

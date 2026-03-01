@@ -15,6 +15,9 @@ Option B is a service-led validation workspace for defining a product before imp
 - capture structured intake
 - generate PRD drafts from intake
 - approve PRDs for later planning phases
+- create requirements and linked acceptance criteria
+- record architecture decisions
+- generate guardrails packs
 
 ## Usage
 
@@ -41,7 +44,7 @@ python3 -m option_b.cli approve-prd --workspace-id demo --reviewer reviewer@exam
 
 - no browser interface yet
 - no persistent database yet
-- no requirement registry, guardrails, validation, export, or certificate workflow yet
+- no validation, export, or certificate workflow yet
 
 ## Documentation
 

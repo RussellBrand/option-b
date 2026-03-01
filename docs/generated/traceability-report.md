@@ -23,16 +23,24 @@ This is a planning-stage traceability report derived from the current documentat
 
 - `REQ-001`: `option_b/service.py`, `option_b/cli.py`
 - `REQ-002`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-003`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-004`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-005`: `option_b/service.py`, `option_b/cli.py`
 
 ## Linked Test Cases
 
 - `REQ-001`: `tests/test_phase1_foundation.py`, `tests/test_acceptance_phase01.py`
 - `REQ-002`: `tests/test_phase1_foundation.py`, `tests/test_acceptance_phase01.py`
+- `REQ-003`: `tests/test_phase2_scope_guardrails.py`, `tests/test_acceptance_phase02.py`
+- `REQ-004`: `tests/test_phase2_scope_guardrails.py`, `tests/test_acceptance_phase02.py`
+- `REQ-005`: `tests/test_phase2_scope_guardrails.py`, `tests/test_acceptance_phase02.py`
 
 ## Linked Test Run Results
 
 - `python3 -m unittest tests.test_phase1_foundation`: pass
-- `python3 -m unittest tests.test_acceptance_phase01`: pending execution in this phase
+- `python3 -m unittest tests.test_acceptance_phase01`: pass
+- `python3 -m unittest tests.test_phase2_scope_guardrails`: pass
+- `python3 -m unittest tests.test_acceptance_phase02`: pending execution in this phase
 
 ## Linked Deployments
 

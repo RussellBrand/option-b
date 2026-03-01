@@ -27,6 +27,26 @@ def build_parser() -> argparse.ArgumentParser:
     approve = subparsers.add_parser("approve-prd")
     approve.add_argument("--workspace-id", required=True)
     approve.add_argument("--reviewer", required=True)
+
+    requirement = subparsers.add_parser("add-requirement")
+    requirement.add_argument("--workspace-id", required=True)
+    requirement.add_argument("--title", required=True)
+    requirement.add_argument("--summary", required=True)
+
+    criterion = subparsers.add_parser("add-acceptance-criterion")
+    criterion.add_argument("--workspace-id", required=True)
+    criterion.add_argument("--requirement-id", required=True)
+    criterion.add_argument("--statement", required=True)
+    criterion.add_argument("--critical", action="store_true")
+
+    architecture = subparsers.add_parser("record-architecture-decision")
+    architecture.add_argument("--workspace-id", required=True)
+    architecture.add_argument("--summary", required=True)
+    architecture.add_argument("--rationale", required=True)
+    architecture.add_argument("--tradeoff", action="append", default=[])
+
+    guardrails = subparsers.add_parser("generate-guardrails")
+    guardrails.add_argument("--workspace-id", required=True)
     return parser
 
 
@@ -55,6 +75,34 @@ def main() -> int:
         print(service.generate_prd(args.workspace_id))
     elif args.command == "approve-prd":
         print(json.dumps(service.approve_prd(args.workspace_id, args.reviewer), indent=2))
+    elif args.command == "add-requirement":
+        print(json.dumps(service.add_requirement(args.workspace_id, args.title, args.summary), indent=2))
+    elif args.command == "add-acceptance-criterion":
+        print(
+            json.dumps(
+                service.add_acceptance_criterion(
+                    args.workspace_id,
+                    args.requirement_id,
+                    args.statement,
+                    args.critical,
+                ),
+                indent=2,
+            )
+        )
+    elif args.command == "record-architecture-decision":
+        print(
+            json.dumps(
+                service.record_architecture_decision(
+                    args.workspace_id,
+                    args.summary,
+                    args.rationale,
+                    args.tradeoff,
+                ),
+                indent=2,
+            )
+        )
+    elif args.command == "generate-guardrails":
+        print(service.generate_guardrails_pack(args.workspace_id))
     return 0
 
 
