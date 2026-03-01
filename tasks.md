@@ -181,3 +181,14 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 ## [x] resolve browser acceptance automation
 
 Diagnose and fix the Playwright-based browser acceptance flow so acceptance tests can run in a real browser without hanging.
+
+
+## [x] Remove Python bytecode and Playwright result artifacts from version control and add appropriate ignore rules.
+
+## [x] add a real application UI so that  browser workflow can exercise product behavior rather than the acceptance demo page. 
+
+Do not remove the CLI-first MVP.
+
+Be sure both are tested.
+
+Be sure both are documented in the README.md

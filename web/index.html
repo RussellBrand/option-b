@@ -3,24 +3,318 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Option B Acceptance Demo</title>
+  <title>Option B Workspace</title>
   <style>
-    body { font-family: Georgia, serif; margin: 2rem; background: #f2efe8; color: #1f1c18; }
-    .card { background: #fffdf8; border: 1px solid #c9bba8; padding: 1.5rem; max-width: 42rem; }
-    h1 { margin-top: 0; }
-    ul { line-height: 1.6; }
+    :root {
+      --paper: #f5efe2;
+      --ink: #1f241f;
+      --accent: #165d52;
+      --panel: #fffaf0;
+      --line: #c8baa3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Iowan Old Style", "Palatino Linotype", serif;
+      background: linear-gradient(180deg, #e7ddc8 0%, var(--paper) 100%);
+      color: var(--ink);
+    }
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .hero {
+      margin-bottom: 24px;
+    }
+    #title {
+      margin: 0 0 8px;
+      font-size: 3rem;
+      line-height: 1;
+    }
+    .summary {
+      margin: 0;
+      font-size: 1.1rem;
+      max-width: 48rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 14px 40px rgba(34, 30, 20, 0.08);
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+    label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      font: inherit;
+      background: white;
+    }
+    textarea { min-height: 92px; resize: vertical; }
+    .check {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin: 12px 0;
+    }
+    .check input { width: auto; }
+    button {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--accent);
+      color: white;
+      font: inherit;
+      cursor: pointer;
+    }
+    .output {
+      min-height: 42px;
+      padding: 10px 12px;
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,0.6);
+      white-space: pre-wrap;
+    }
+    ul {
+      margin: 0;
+      padding-left: 18px;
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1 id="title">Option B Acceptance Demo</h1>
-    <p id="summary">The browser acceptance flow validates that repo-owned Playwright runs against a local page instead of a hanging wrapper.</p>
-    <ul>
-      <li data-phase="1">Phase 1: foundation</li>
-      <li data-phase="2">Phase 2: scope and guardrails</li>
-      <li data-phase="3">Phase 3: validation</li>
-      <li data-phase="4">Phase 4: export and certification</li>
-    </ul>
+  <main>
+    <section class="hero">
+      <h1 id="title">Option B Workspace</h1>
+      <p class="summary">A browser workspace for defining scope, validating critical flows, and generating defensibility outputs without removing the CLI-first MVP.</p>
+    </section>
+
+    <section class="grid">
+      <div class="panel">
+        <h2>Workspace</h2>
+        <label for="workspace-name">Workspace name</label>
+        <input id="workspace-name" value="Browser Demo">
+        <label for="reviewer">Reviewer</label>
+        <input id="reviewer" value="qa@example.com">
+        <button id="create-workspace">Create Workspace</button>
+        <div id="workspace-status" class="output"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Intake And PRD</h2>
+        <label for="problem">Problem</label>
+        <textarea id="problem"></textarea>
+        <label for="target-user">Target user</label>
+        <input id="target-user">
+        <label for="desired-outcome">Desired outcome</label>
+        <input id="desired-outcome">
+        <button id="capture-intake">Capture Intake</button>
+        <button id="generate-prd">Generate PRD</button>
+        <button id="approve-prd">Approve PRD</button>
+        <div id="prd-output" class="output"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Scope</h2>
+        <label for="requirement-title">Requirement title</label>
+        <input id="requirement-title">
+        <label for="requirement-summary">Requirement summary</label>
+        <input id="requirement-summary">
+        <button id="add-requirement">Add Requirement</button>
+        <label for="criterion-statement">Criterion statement</label>
+        <input id="criterion-statement">
+        <label class="check" for="critical-flow">
+          <input id="critical-flow" type="checkbox">
+          <span>Critical flow</span>
+        </label>
+        <button id="add-criterion">Add Acceptance Criterion</button>
+        <div id="requirements" class="output"></div>
+        <div id="criteria" class="output"></div>
+      </div>
+
+      <div class="panel">
+        <h2>Validation</h2>
+        <button id="add-finding">Add Validation Finding</button>
+        <button id="add-evidence">Add Evidence Item</button>
+        <button id="sign-off">Sign Off Critical Flow</button>
+        <button id="build-traceability">Build Traceability</button>
+        <button id="export-packet">Export Packet</button>
+        <button id="issue-certificate">Issue Certificate</button>
+        <div id="traceability" class="output"></div>
+        <div id="exports" class="output"></div>
+        <div id="certificate" class="output"></div>
+      </div>
+    </section>
   </main>
+
+  <script>
+    const state = {
+      workspace: null,
+      intake: null,
+      prd: '',
+      requirements: [],
+      criteria: [],
+      findings: [],
+      evidence: [],
+      signoffs: [],
+      exports: [],
+      certificate: null
+    };
+
+    const byId = (id) => document.getElementById(id);
+    const workspaceStatus = byId('workspace-status');
+    const prdOutput = byId('prd-output');
+    const requirementsOutput = byId('requirements');
+    const criteriaOutput = byId('criteria');
+    const traceabilityOutput = byId('traceability');
+    const exportsOutput = byId('exports');
+    const certificateOutput = byId('certificate');
+
+    function slugify(value) {
+      return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    }
+
+    function render() {
+      workspaceStatus.textContent = state.workspace
+        ? `${state.workspace.id} | ${state.workspace.status}`
+        : 'No workspace yet';
+      prdOutput.textContent = state.prd || 'No PRD yet';
+      requirementsOutput.textContent = state.requirements.length
+        ? state.requirements.map((item) => `${item.id}: ${item.title}`).join('\n')
+        : 'No requirements yet';
+      criteriaOutput.textContent = state.criteria.length
+        ? state.criteria.map((item) => `${item.id}: ${item.statement}`).join('\n')
+        : 'No acceptance criteria yet';
+      traceabilityOutput.textContent = state.criteria.length
+        ? state.criteria.map((item) => `${item.requirementId} -> ${item.id}`).join('\n')
+        : 'No traceability yet';
+      exportsOutput.textContent = state.exports.length
+        ? state.exports.join('\n')
+        : 'No exports yet';
+      certificateOutput.textContent = state.certificate
+        ? `${state.certificate.id} | ${state.certificate.status} | ${state.certificate.version}`
+        : 'No certificate yet';
+    }
+
+    byId('create-workspace').addEventListener('click', () => {
+      const name = byId('workspace-name').value.trim();
+      state.workspace = {
+        id: slugify(name) || 'workspace',
+        name,
+        status: 'workspace-created'
+      };
+      render();
+    });
+
+    byId('capture-intake').addEventListener('click', () => {
+      state.intake = {
+        problem: byId('problem').value.trim(),
+        targetUser: byId('target-user').value.trim(),
+        desiredOutcome: byId('desired-outcome').value.trim()
+      };
+      if (state.workspace) {
+        state.workspace.status = 'intake-captured';
+      }
+      render();
+    });
+
+    byId('generate-prd').addEventListener('click', () => {
+      if (!state.workspace || !state.intake) return;
+      state.prd = `# PRD: ${state.workspace.name}\n\nProblem\n${state.intake.problem}\n\nTarget User\n${state.intake.targetUser}\n\nDesired Outcome\n${state.intake.desiredOutcome}`;
+      state.workspace.status = 'prd-generated';
+      render();
+    });
+
+    byId('approve-prd').addEventListener('click', () => {
+      if (!state.workspace || !state.prd) return;
+      state.workspace.status = 'prd-approved';
+      state.workspace.reviewer = byId('reviewer').value.trim();
+      render();
+    });
+
+    byId('add-requirement').addEventListener('click', () => {
+      const id = `REQ-${String(state.requirements.length + 1).padStart(3, '0')}`;
+      state.requirements.push({
+        id,
+        title: byId('requirement-title').value.trim(),
+        summary: byId('requirement-summary').value.trim()
+      });
+      render();
+    });
+
+    byId('add-criterion').addEventListener('click', () => {
+      const id = `AC-${String(state.criteria.length + 1).padStart(3, '0')}`;
+      state.criteria.push({
+        id,
+        requirementId: state.requirements[0]?.id || 'REQ-001',
+        statement: byId('criterion-statement').value.trim(),
+        critical: byId('critical-flow').checked
+      });
+      render();
+    });
+
+    byId('add-finding').addEventListener('click', () => {
+      state.findings.push({
+        id: `FND-${String(state.findings.length + 1).padStart(3, '0')}`,
+        criterionId: state.criteria[0]?.id || 'AC-001',
+        status: 'pass'
+      });
+      render();
+    });
+
+    byId('add-evidence').addEventListener('click', () => {
+      state.evidence.push({
+        id: `EVD-${String(state.evidence.length + 1).padStart(3, '0')}`,
+        criterionId: state.criteria[0]?.id || 'AC-001'
+      });
+      render();
+    });
+
+    byId('sign-off').addEventListener('click', () => {
+      state.signoffs.push({
+        id: `SIG-${String(state.signoffs.length + 1).padStart(3, '0')}`,
+        criterionId: state.criteria[0]?.id || 'AC-001',
+        status: 'approved'
+      });
+      render();
+    });
+
+    byId('build-traceability').addEventListener('click', render);
+
+    byId('export-packet').addEventListener('click', () => {
+      state.exports = ['defensibility-packet.md'];
+      render();
+    });
+
+    byId('issue-certificate').addEventListener('click', () => {
+      if (!state.evidence.length || !state.signoffs.length) return;
+      state.certificate = {
+        id: 'CERT-001',
+        status: 'issued',
+        version: 'v0.4.0'
+      };
+      render();
+    });
+
+    render();
+  </script>
 </body>
 </html>

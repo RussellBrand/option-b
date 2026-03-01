@@ -8,6 +8,7 @@ Option B currently uses a single Python package with a service layer and CLI ent
 
 - `option_b.service`: workflow and storage logic
 - `option_b.cli`: command-line interface
+- `web/index.html`: local browser workflow UI
 - `tests/`: unit and acceptance coverage
 
 ## Storage
@@ -16,4 +17,4 @@ Workspaces are stored under a configurable root directory as JSON and Markdown a
 
 ## Planned Evolution
 
-Future phases add requirement management, validation evidence, export, and certification logic on top of the same workspace model.
+Future work should unify the browser UI with the filesystem-backed CLI state instead of keeping them parallel.

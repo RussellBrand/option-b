@@ -22,15 +22,17 @@ Option B helps founders and accelerator teams define a product before implementa
 
 ## High-Level Architecture
 
-The current implementation is a Python command-line application that stores workspace data as JSON and Markdown files on the local filesystem.
+The current implementation combines a Python command-line application for the core workflow and a local browser UI for interactive demonstration and acceptance coverage.
 
 ## Major Dependencies
 
 - Python 3.14 standard library
+- local static browser UI
+- Playwright for browser acceptance testing
 
 ## Operational Model
 
-An internal operator runs the CLI to create and advance an engagement workspace.
+An internal operator can run the CLI to create and advance an engagement workspace, or use the local browser UI for interactive walkthroughs of the same workflow states.
 
 ## Current State Summary
 

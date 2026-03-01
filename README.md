@@ -7,7 +7,8 @@ Option B is a service-led validation workspace for defining a product before imp
 - the MVP is operated by an internal reviewer
 - one workspace represents one engagement
 - the initial implementation uses local filesystem storage
-- the current interface is a CLI rather than a browser UI
+- the CLI remains the system-of-record workflow
+- the browser UI is a local workflow surface for acceptance and demo usage
 
 ## Features
 
@@ -24,6 +25,7 @@ Option B is a service-led validation workspace for defining a product before imp
 - generate traceability links
 - export defensibility packets
 - issue version-specific certificates
+- complete the full workflow in a browser UI
 
 ## Usage
 
@@ -46,11 +48,20 @@ python3 -m option_b.cli generate-prd --workspace-id demo
 python3 -m option_b.cli approve-prd --workspace-id demo --reviewer reviewer@example.com
 ```
 
+Browser UI:
+
+```bash
+python3 -m http.server 4174 --directory web
+```
+
+Then open `http://127.0.0.1:4174`.
+
 ## Current Limits
 
 - no browser interface yet
 - no persistent database yet
-- browser UI is still minimal and automation-focused
+- browser UI is local-only and client-side
+- browser state is not yet synchronized with CLI workspace files
 
 ## Documentation
 

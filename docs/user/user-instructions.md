@@ -8,28 +8,24 @@ Internal reviewers and builders operating the current CLI-based MVP.
 
 Run commands with `python3 -m option_b.cli`.
 
+For the browser UI, run `python3 -m http.server 4174 --directory web` and open `http://127.0.0.1:4174`.
+
 ## Normal Usage
 
 1. Create a workspace.
 2. Capture intake.
-3. Generate a PRD.
-4. Approve the PRD.
-5. Add requirements and acceptance criteria.
-6. Record architecture decisions.
-7. Generate the guardrails pack.
-8. Record change log entries.
-9. Attach validation findings and evidence.
-10. Sign off critical flows.
-11. Build traceability links.
-12. Export the defensibility packet.
-13. Issue the certificate once thresholds are met.
+3. Generate and approve the PRD.
+4. Add requirements and acceptance criteria.
+5. Record validation activity.
+6. Build traceability, export the packet, and issue the certificate.
 
 ## Known Constraints
 
 - local filesystem storage only
 - no browser interface
 - no multi-user access control enforcement yet
-- browser automation exists for acceptance verification, but the product remains CLI-first
+- browser UI is local and client-side only
+- CLI and browser state are not yet synchronized
 
 ## Support
 
