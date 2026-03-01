@@ -1,0 +1,12 @@
+{
+  "name": "option-b",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:browser": "playwright test",
+    "test:acceptance": "python3 -m unittest discover -s tests -p 'test_*.py' && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.54.2"
+  }
+}

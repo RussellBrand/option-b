@@ -28,6 +28,9 @@ This is a planning-stage traceability report derived from the current documentat
 - `REQ-005`: `option_b/service.py`, `option_b/cli.py`
 - `REQ-006`: `option_b/service.py`, `option_b/cli.py`
 - `REQ-007`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-008`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-009`: `option_b/service.py`, `option_b/cli.py`
+- `REQ-010`: `option_b/service.py`, `option_b/cli.py`
 
 ## Linked Test Cases
 
@@ -38,6 +41,9 @@ This is a planning-stage traceability report derived from the current documentat
 - `REQ-005`: `tests/test_phase2_scope_guardrails.py`, `tests/test_acceptance_phase02.py`
 - `REQ-006`: `tests/test_phase3_validation.py`, `tests/test_acceptance_phase03.py`
 - `REQ-007`: `tests/test_phase3_validation.py`, `tests/test_acceptance_phase03.py`
+- `REQ-008`: `tests/test_phase4_export_certificate.py`, `tests/test_acceptance_phase04.py`
+- `REQ-009`: `tests/test_phase4_export_certificate.py`, `tests/test_acceptance_phase04.py`
+- `REQ-010`: `tests/test_phase4_export_certificate.py`, `tests/test_acceptance_phase04.py`
 
 ## Linked Test Run Results
 
@@ -46,7 +52,9 @@ This is a planning-stage traceability report derived from the current documentat
 - `python3 -m unittest tests.test_phase2_scope_guardrails`: pass
 - `python3 -m unittest tests.test_acceptance_phase02`: pass
 - `python3 -m unittest tests.test_phase3_validation`: pass
-- `python3 -m unittest tests.test_acceptance_phase03`: pending execution in this phase
+- `python3 -m unittest tests.test_acceptance_phase03`: pass
+- `python3 -m unittest tests.test_phase4_export_certificate`: pass
+- `python3 -m unittest tests.test_acceptance_phase04`: pending execution in this phase
 
 ## Linked Deployments
 

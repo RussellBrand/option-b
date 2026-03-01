@@ -224,6 +224,68 @@ class OptionBService:
         self._write_json(workspace_dir / "critical-flow-signoffs.json", {"items": signoffs})
         return item
 
+    def build_traceability_links(self, workspace_id: str) -> list[dict]:
+        workspace_dir = self._workspace_dir(workspace_id)
+        requirements = self._read_collection(workspace_dir / "requirements.json")
+        criteria = self._read_collection(workspace_dir / "acceptance-criteria.json")
+        findings = self._read_collection(workspace_dir / "validation-findings.json")
+        evidence = self._read_collection(workspace_dir / "evidence.json")
+        links = []
+        for requirement in requirements:
+            for criterion in [c for c in criteria if c["requirement_id"] == requirement["id"]]:
+                links.append(
+                    {
+                        "requirement_id": requirement["id"],
+                        "criterion_id": criterion["id"],
+                        "finding_ids": [f["id"] for f in findings if f["criterion_id"] == criterion["id"]],
+                        "evidence_ids": [e["id"] for e in evidence if e["criterion_id"] == criterion["id"]],
+                    }
+                )
+        self._write_json(workspace_dir / "traceability-links.json", {"items": links})
+        return links
+
+    def export_defensibility_packet(self, workspace_id: str) -> Path:
+        workspace_dir = self._workspace_dir(workspace_id)
+        export_dir = workspace_dir / "exports"
+        export_dir.mkdir(parents=True, exist_ok=True)
+        traceability = self.build_traceability_links(workspace_id)
+        lines = ["# Defensibility Packet", "", "## Traceability"]
+        for item in traceability:
+            lines.append(
+                f"- {item['requirement_id']} -> {item['criterion_id']} | findings: {', '.join(item['finding_ids'])} | evidence: {', '.join(item['evidence_ids'])}"
+            )
+        export_path = export_dir / "defensibility-packet.md"
+        export_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+        return export_path
+
+    def issue_certificate(self, workspace_id: str, reviewer: str, version: str) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        criteria = self._read_collection(workspace_dir / "acceptance-criteria.json")
+        evidence = self._read_collection(workspace_dir / "evidence.json")
+        signoffs = self._read_collection(workspace_dir / "critical-flow-signoffs.json")
+        for criterion in [item for item in criteria if item["critical"]]:
+            if not any(item["criterion_id"] == criterion["id"] for item in evidence):
+                raise ValueError(f"Missing evidence for critical criterion {criterion['id']}")
+            if not any(item["criterion_id"] == criterion["id"] for item in signoffs):
+                raise ValueError(f"Missing sign-off for critical criterion {criterion['id']}")
+        certificates = self._read_collection(workspace_dir / "certificates.json")
+        item = {
+            "id": f"CERT-{len(certificates) + 1:03d}",
+            "reviewer": reviewer,
+            "version": version,
+            "status": "issued",
+            "expires_at": _date_plus_days(30),
+            "exclusions": [
+                "not bug free",
+                "not secure against all threats",
+                "not guaranteed scalable",
+                "not investment advice",
+            ],
+        }
+        certificates.append(item)
+        self._write_json(workspace_dir / "certificates.json", {"items": certificates})
+        return item
+
     def _workspace_dir(self, workspace_id: str) -> Path:
         workspace_dir = self.workspace_root / workspace_id
         workspace_dir.mkdir(parents=True, exist_ok=True)
@@ -249,3 +311,7 @@ def _slugify(value: str) -> str:
 
 def _timestamp() -> str:
     return datetime.now(UTC).replace(microsecond=0).isoformat()
+
+
+def _date_plus_days(days: int) -> str:
+    return datetime.now(UTC).date().fromordinal(datetime.now(UTC).date().toordinal() + days).isoformat()

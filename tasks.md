@@ -158,17 +158,17 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ## Phase 4: 
 
-### [ ] from `master` make a new branch `codex/phase-4`
+### [x] from `master` make a new branch `codex/phase-4`
 
-### [ ] during phase 4, update the `README.md` with assumptions, features, usage, and current limits
+### [x] during phase 4, update the `README.md` with assumptions, features, usage, and current limits
 
-### [ ] at the end of phase 4, write `acceptance-test-04.md`
+### [x] at the end of phase 4, write `acceptance-test-04.md`
 
-### [ ] implement phase 4 using red-green-blue TDD
+### [x] implement phase 4 using red-green-blue TDD
 
-### [ ] implement and execute `acceptance-test-04.md`
+### [x] implement and execute `acceptance-test-04.md`
 
-### [ ] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
+### [x] create or update the documents from `Summary Of Required Minimum Set` in `./steps/documentation-standard.md`
 
 ### [ ] once phase 4 passes the acceptance test, merge into `master`, then merge into `prodtest`
 
@@ -176,8 +176,8 @@ Verified that the four phases below match `steps/release-sequence-3.md`; no corr
 
 ### [ ] when phase 4 passes in `prodtest`, add a label to the commit `completed-phase-4`
 
-### [ ] make each next phase branch from `master`
+### [x] make each next phase branch from `master`
 
-## [ ] resolve browser acceptance automation
+## [x] resolve browser acceptance automation
 
 Diagnose and fix the Playwright-based browser acceptance flow so acceptance tests can run in a real browser without hanging.

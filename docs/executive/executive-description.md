@@ -16,6 +16,9 @@ Option B helps founders and accelerator teams define a product before implementa
 - change logging
 - validation findings and evidence
 - critical-flow sign-off
+- traceability linking
+- defensibility packet export
+- certificate issuance
 
 ## High-Level Architecture
 
@@ -31,4 +34,4 @@ An internal operator runs the CLI to create and advance an engagement workspace.
 
 ## Current State Summary
 
-Phases 1 through 3 are implemented. Export and certificate workflows remain planned.
+All four planned phases are implemented in a minimal CLI-first form.
