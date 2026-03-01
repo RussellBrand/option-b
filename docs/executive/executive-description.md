@@ -13,6 +13,9 @@ Option B helps founders and accelerator teams define a product before implementa
 - requirements and acceptance criteria
 - architecture decisions
 - guardrails generation
+- change logging
+- validation findings and evidence
+- critical-flow sign-off
 
 ## High-Level Architecture
 
@@ -28,4 +31,4 @@ An internal operator runs the CLI to create and advance an engagement workspace.
 
 ## Current State Summary
 
-Phases 1 and 2 are implemented. Validation, export, and certificate workflows remain planned.
+Phases 1 through 3 are implemented. Export and certificate workflows remain planned.

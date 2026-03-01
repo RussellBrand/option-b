@@ -152,6 +152,78 @@ class OptionBService:
         (workspace_dir / "guardrails.md").write_text(content, encoding="utf-8")
         return content
 
+    def add_change_log_entry(
+        self,
+        workspace_id: str,
+        summary: str,
+        reason: str,
+        impacted_ids: list[str],
+        material: bool,
+    ) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        entries = self._read_collection(workspace_dir / "change-log.json")
+        item = {
+            "id": f"CHG-{len(entries) + 1:03d}",
+            "summary": summary,
+            "reason": reason,
+            "impacted_ids": impacted_ids,
+            "material": material,
+        }
+        entries.append(item)
+        self._write_json(workspace_dir / "change-log.json", {"items": entries})
+        return item
+
+    def add_validation_finding(
+        self,
+        workspace_id: str,
+        criterion_id: str,
+        status: str,
+        notes: str,
+    ) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        findings = self._read_collection(workspace_dir / "validation-findings.json")
+        item = {
+            "id": f"FND-{len(findings) + 1:03d}",
+            "criterion_id": criterion_id,
+            "status": status,
+            "notes": notes,
+        }
+        findings.append(item)
+        self._write_json(workspace_dir / "validation-findings.json", {"items": findings})
+        return item
+
+    def add_evidence_item(
+        self,
+        workspace_id: str,
+        criterion_id: str,
+        evidence_type: str,
+        reference: str,
+    ) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        evidence = self._read_collection(workspace_dir / "evidence.json")
+        item = {
+            "id": f"EVD-{len(evidence) + 1:03d}",
+            "criterion_id": criterion_id,
+            "evidence_type": evidence_type,
+            "reference": reference,
+        }
+        evidence.append(item)
+        self._write_json(workspace_dir / "evidence.json", {"items": evidence})
+        return item
+
+    def sign_off_critical_flow(self, workspace_id: str, criterion_id: str, reviewer: str) -> dict:
+        workspace_dir = self._workspace_dir(workspace_id)
+        signoffs = self._read_collection(workspace_dir / "critical-flow-signoffs.json")
+        item = {
+            "id": f"SIG-{len(signoffs) + 1:03d}",
+            "criterion_id": criterion_id,
+            "reviewer": reviewer,
+            "status": "approved",
+        }
+        signoffs.append(item)
+        self._write_json(workspace_dir / "critical-flow-signoffs.json", {"items": signoffs})
+        return item
+
     def _workspace_dir(self, workspace_id: str) -> Path:
         workspace_dir = self.workspace_root / workspace_id
         workspace_dir.mkdir(parents=True, exist_ok=True)
