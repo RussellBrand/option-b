@@ -17,13 +17,16 @@ Run commands with `python3 -m option_b.cli`.
 5. Add requirements and acceptance criteria.
 6. Record architecture decisions.
 7. Generate the guardrails pack.
+8. Record change log entries.
+9. Attach validation findings and evidence.
+10. Sign off critical flows.
 
 ## Known Constraints
 
 - local filesystem storage only
 - no browser interface
 - no multi-user access control enforcement yet
-- no validation or certification workflow yet
+- no export or certification workflow yet
 
 ## Support
 

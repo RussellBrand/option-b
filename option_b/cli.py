@@ -47,6 +47,30 @@ def build_parser() -> argparse.ArgumentParser:
 
     guardrails = subparsers.add_parser("generate-guardrails")
     guardrails.add_argument("--workspace-id", required=True)
+
+    change = subparsers.add_parser("add-change-log-entry")
+    change.add_argument("--workspace-id", required=True)
+    change.add_argument("--summary", required=True)
+    change.add_argument("--reason", required=True)
+    change.add_argument("--impacted-id", action="append", default=[])
+    change.add_argument("--material", action="store_true")
+
+    finding = subparsers.add_parser("add-validation-finding")
+    finding.add_argument("--workspace-id", required=True)
+    finding.add_argument("--criterion-id", required=True)
+    finding.add_argument("--status", required=True)
+    finding.add_argument("--notes", required=True)
+
+    evidence = subparsers.add_parser("add-evidence-item")
+    evidence.add_argument("--workspace-id", required=True)
+    evidence.add_argument("--criterion-id", required=True)
+    evidence.add_argument("--evidence-type", required=True)
+    evidence.add_argument("--reference", required=True)
+
+    signoff = subparsers.add_parser("sign-off-critical-flow")
+    signoff.add_argument("--workspace-id", required=True)
+    signoff.add_argument("--criterion-id", required=True)
+    signoff.add_argument("--reviewer", required=True)
     return parser
 
 
@@ -103,6 +127,54 @@ def main() -> int:
         )
     elif args.command == "generate-guardrails":
         print(service.generate_guardrails_pack(args.workspace_id))
+    elif args.command == "add-change-log-entry":
+        print(
+            json.dumps(
+                service.add_change_log_entry(
+                    args.workspace_id,
+                    args.summary,
+                    args.reason,
+                    args.impacted_id,
+                    args.material,
+                ),
+                indent=2,
+            )
+        )
+    elif args.command == "add-validation-finding":
+        print(
+            json.dumps(
+                service.add_validation_finding(
+                    args.workspace_id,
+                    args.criterion_id,
+                    args.status,
+                    args.notes,
+                ),
+                indent=2,
+            )
+        )
+    elif args.command == "add-evidence-item":
+        print(
+            json.dumps(
+                service.add_evidence_item(
+                    args.workspace_id,
+                    args.criterion_id,
+                    args.evidence_type,
+                    args.reference,
+                ),
+                indent=2,
+            )
+        )
+    elif args.command == "sign-off-critical-flow":
+        print(
+            json.dumps(
+                service.sign_off_critical_flow(
+                    args.workspace_id,
+                    args.criterion_id,
+                    args.reviewer,
+                ),
+                indent=2,
+            )
+        )
     return 0
 
 
