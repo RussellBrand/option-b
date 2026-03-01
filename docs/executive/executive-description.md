@@ -10,6 +10,9 @@ Option B helps founders and accelerator teams define a product before implementa
 - intake capture
 - PRD generation
 - PRD approval
+- requirements and acceptance criteria
+- architecture decisions
+- guardrails generation
 
 ## High-Level Architecture
 
@@ -25,4 +28,4 @@ An internal operator runs the CLI to create and advance an engagement workspace.
 
 ## Current State Summary
 
-Phase 1 is implemented. Later workflow steps such as requirements, guardrails, validation, export, and certificates remain planned.
+Phases 1 and 2 are implemented. Validation, export, and certificate workflows remain planned.
