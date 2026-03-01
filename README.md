@@ -21,6 +21,9 @@ Option B is a service-led validation workspace for defining a product before imp
 - record change logs
 - record validation findings and evidence
 - sign off critical flows
+- generate traceability links
+- export defensibility packets
+- issue version-specific certificates
 
 ## Usage
 
@@ -47,7 +50,7 @@ python3 -m option_b.cli approve-prd --workspace-id demo --reviewer reviewer@exam
 
 - no browser interface yet
 - no persistent database yet
-- no export or certificate workflow yet
+- browser UI is still minimal and automation-focused
 
 ## Documentation
 

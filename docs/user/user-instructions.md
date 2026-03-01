@@ -20,13 +20,16 @@ Run commands with `python3 -m option_b.cli`.
 8. Record change log entries.
 9. Attach validation findings and evidence.
 10. Sign off critical flows.
+11. Build traceability links.
+12. Export the defensibility packet.
+13. Issue the certificate once thresholds are met.
 
 ## Known Constraints
 
 - local filesystem storage only
 - no browser interface
 - no multi-user access control enforcement yet
-- no export or certification workflow yet
+- browser automation exists for acceptance verification, but the product remains CLI-first
 
 ## Support
 
